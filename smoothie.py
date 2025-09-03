@@ -18,8 +18,13 @@ def bonjour(prenom):
     
 def menu_principal(prenom):
     """Cette fonction permet d'utiliser les fonctions précédentes en une seule fois."""
-    bonjour(prenom)
-    ingredient()
+    try:
+        bonjour(prenom)
+        ingredient()
+    except ValueError:
+        print("Veuillez saisir une valeur !")
+    except Exception as e :
+        print(f"Erreur inattendue : {e}")
 
 # Le programme démarre ici.
 
